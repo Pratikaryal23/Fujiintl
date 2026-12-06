@@ -6,43 +6,170 @@ const values = [
   {
     icon: "◈",
     title: "Integrity",
-    desc:
-      "We build relationships on transparency, honesty, and unwavering ethical standards in every engagement.",
+    desc: "We build relationships on transparency, honesty, and unwavering ethical standards in every engagement.",
   },
   {
     icon: "◉",
     title: "Commitment",
-    desc:
-      "We are dedicated to supporting our clients from the beginning until they achieve their goals. Our team ensures continuous guidance, timely updates, and reliable assistance throughout the entire visa process.",
+    desc: "We are dedicated to supporting our clients from the beginning until they achieve their goals. Our team ensures continuous guidance, timely updates, and reliable assistance throughout the entire visa process.",
   },
   {
     icon: "◇",
     title: "Excellence",
-    desc:
-      "We strive for the highest quality in our services. From documentation to counseling, we focus on accuracy, professionalism, and attention to detail to deliver the best possible outcomes.",
+    desc: "We strive for the highest quality in our services. From documentation to counseling, we focus on accuracy, professionalism, and attention to detail to deliver the best possible outcomes.",
   },
   {
     icon: "◈",
     title: "Client-Centered Approach",
-    desc:
-      "Our clients are at the heart of everything we do. We listen, understand individual needs, and provide personalized solutions to help each person achieve their dreams of studying or working abroad.",
+    desc: "Our clients are at the heart of everything we do. We listen, understand individual needs, and provide personalized solutions to help each person achieve their dreams of studying or working abroad.",
   },
 ];
 
 const team = [
+  { name: "Pradip Gharti", photo: "/pradeep.jpg" },
+  { name: "Binod B.C.", photo: "/binod.jpg" },
+  { name: "Anjila Karki", photo: "/Anjila Karki.png" },
+  { name: "Sanjana Sunar", photo: "/sanjana.jpg" },
+  { name: "Alina Gurung", photo: "/Alina Gurung.png" },
+  { name: "Prajita Parajuli", photo: "/Parajita Parajuli.jpg" },
+  { name: "Tej Bahadur Tamata", photo: "/Tej Bahadur Tamata.png" },
+  { name: "Aarav Pandey", photo: "/Aarav Pandey.png" },
+  { name: "Sadhana Kandel", photo: "/Sadhana Kandel.png" },
+  { name: "Ajay G.C.", photo: "/Ajay G.C..png" },
   {
-    name: "Pradip Gharti",
-    role: "Founder & CEO",
-    region: "Nepal",
-    photo: "pradeep.jpg",
+    name: "Chintan Manan Pokhrel",
+    photo: "/Chintan Manan Pokhrel.jpg",
   },
   {
-    name: "Binod Bc",
-    role: "Managing Director",
-    region: "Nepal",
-    photo: "binod.jpg",
+    name: "Sita Chaudhary",
+    photo: "/Sita Kumari Chaudhary Tharu.jpg",
   },
 ];
+
+const leadership = [
+  { name: "Pradip Gharti", role: "CEO & Founder" },
+  { name: "Binod B.C.", role: "Managing Director & Founder" },
+];
+
+const management = [
+  { name: "Anjila Karki", role: "Documentation Officer" },
+  { name: "Sanjana Sunar", role: "Admission Manager" },
+  {
+    name: "Alina Gurung",
+    role: "Digital Marketing & Social Media Executive",
+  },
+  {
+    name: "Prajita Parajuli",
+    role: "Front Desk & Reception Executive",
+  },
+];
+
+const instructors = [
+  { name: "Aarav Pandey", role: "Japanese Language Instructor" },
+  { name: "Sadhana Kandel", role: "Japanese Language Instructor" },
+  { name: "Ajay G.C.", role: "Japanese Language Instructor" },
+  {
+    name: "Chintan Manan Pokhrel",
+    role: "Japanese Language Instructor",
+  },
+];
+
+const getPhoto = (name) =>
+  team.find((member) => member.name === name)?.photo;
+
+/* LEADERSHIP CARD */
+function LeadershipCard({ name, role }) {
+  const photo = getPhoto(name);
+
+  return (
+    <article className="group overflow-hidden rounded-2xl border border-[#E8E8E8] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+      <div className="grid grid-cols-1 sm:grid-cols-[42%_58%]">
+        {/* IMAGE */}
+        <div className="relative h-[280px] overflow-hidden bg-gray-100 sm:h-full sm:min-h-[300px] md:min-h-[320px]">
+          <img
+            src={photo}
+            alt={name}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+
+        {/* DETAILS */}
+        <div className="flex flex-col justify-center p-5 sm:p-6 md:p-8">
+          <span className="mb-3 block h-1 w-10 rounded-full bg-[#C8102E]" />
+
+          <h3 className="text-xl font-bold text-[#1A1F2B] sm:text-2xl">
+            {name}
+          </h3>
+
+          <p className="mt-2 text-sm font-medium text-[#C8102E] sm:text-base">
+            {role}
+          </p>
+
+          <p className="mt-4 hidden text-sm leading-6 text-[#5F6368] sm:block">
+            FUJI International Consultancy
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/* STANDARD TEAM CARD */
+function TeamCard({ name, role }) {
+  const photo = getPhoto(name);
+
+  return (
+    <article className="group overflow-hidden rounded-xl border border-[#E8E8E8] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+      <div className="flex h-[230px] items-center justify-center overflow-hidden bg-white sm:h-[260px] md:h-[280px]">
+        <img
+          src={photo}
+          alt={name}
+          loading="lazy"
+          className="h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+      </div>
+
+      <div className="min-h-[95px] p-3 sm:p-4">
+        <h3 className="text-sm font-bold leading-snug text-[#1A1F2B] sm:text-base">
+          {name}
+        </h3>
+
+        <p className="mt-1.5 text-xs leading-relaxed text-[#C8102E] sm:text-sm">
+          {role}
+        </p>
+      </div>
+    </article>
+  );
+}
+
+/* FEATURED TEAM CARD */
+function FeaturedTeamCard({ name, role }) {
+  const photo = getPhoto(name);
+
+  return (
+    <article className="group mx-auto w-full max-w-[270px] overflow-hidden rounded-xl border border-[#E8E8E8] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+      <div className="flex h-[240px] items-center justify-center overflow-hidden bg-white sm:h-[280px]">
+        <img
+          src={photo}
+          alt={name}
+          loading="lazy"
+          className="h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+      </div>
+
+      <div className="min-h-[90px] p-3 text-center sm:p-4">
+        <h3 className="text-sm font-bold leading-snug text-[#1A1F2B] sm:text-base">
+          {name}
+        </h3>
+
+        <p className="mt-1.5 text-xs leading-relaxed text-[#C8102E] sm:text-sm">
+          {role}
+        </p>
+      </div>
+    </article>
+  );
+}
 
 export default function About() {
   useEffect(() => {
@@ -51,49 +178,47 @@ export default function About() {
 
   return (
     <>
-      {/* HERO */}
-      <div className="page-hero py-28 bg-[#131313] text-white">
-          <div className="absolute  bg-red-800/20 blur-[140px] rounded-full pointer-events-none" />
+      {/* HERO SECTION */}
+      <section className="page-hero relative overflow-hidden bg-[#131313] py-28 text-white">
+        <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-red-800/20 blur-[140px]" />
 
-        {/* SUBTLE GRADIENT */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(230,0,19,0.12),transparent_35%)] pointer-events-none" />
-        <div className="container mx-auto px-6">
-          <span className="eyebrow animate-fadeUp uppercase tracking-widest text-red-500 text-sm font-semibold">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(230,0,19,0.12),transparent_35%)]" />
+
+        <div className="container relative mx-auto px-6">
+          <span className="eyebrow animate-fadeUp text-sm font-semibold uppercase tracking-widest text-red-500">
             Who We Are
           </span>
 
-          <h1 className="animate-fadeUp delay-1 text-5xl md:text-7xl font-bold leading-tight mt-4 mb-6">
+          <h1 className="animate-fadeUp delay-1 mb-6 mt-4 text-5xl font-bold leading-tight md:text-7xl">
             Built on Trust.
             <br />
             Driven by Results.
           </h1>
 
-          <p className="animate-fadeUp delay-2 text-white/70 text-lg leading-8 max-w-3xl">
+          <p className="animate-fadeUp delay-2 max-w-3xl text-lg leading-8 text-white/70">
             For over two decades, FUJI International Consultancy has been the
             partner of choice for organizations navigating the complexities of
             global business.
           </p>
         </div>
-      </div>
+      </section>
 
-      {/* STORY SECTION */}
-      <section className="section py-24 bg-white">
+      {/* OUR STORY */}
+      <section className="section bg-white py-24">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-
-            {/* LEFT */}
+          <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-2">
             <div>
-              <span className="eyebrow uppercase tracking-widest text-red-600 text-sm font-semibold">
+              <span className="eyebrow text-sm font-semibold uppercase tracking-widest text-red-600">
                 Our Story
               </span>
 
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black mt-4 leading-tight">
+              <h2 className="mt-4 text-3xl font-bold leading-tight text-black md:text-4xl lg:text-5xl">
                 From Tokyo to the World
               </h2>
 
-              <div className="w-16 h-1 bg-red-600 rounded-full my-6" />
+              <div className="my-6 h-1 w-16 rounded-full bg-red-600" />
 
-              <p className="text-gray-700 leading-relaxed mb-5">
+              <p className="mb-5 leading-relaxed text-gray-700">
                 Welcome to FUJI International Consultancy, your trusted partner
                 for student and working visa services. We are dedicated to
                 guiding individuals who aspire to build their future abroad,
@@ -103,7 +228,7 @@ export default function About() {
                 international journey simple, transparent, and successful.
               </p>
 
-              <p className="text-gray-700 leading-relaxed">
+              <p className="leading-relaxed text-gray-700">
                 Our name — FUJI — reflects our philosophy: like Mount Fuji, we
                 stand for permanence, clarity, and the ability to see farther
                 than others. Every engagement is guided by a commitment to
@@ -117,85 +242,70 @@ export default function About() {
               </div>
             </div>
 
-            {/* RIGHT */}
             <div className="w-full">
               <div className="flex flex-col gap-5">
-
-                {/* TOP IMAGE */}
                 <div className="overflow-hidden rounded-[28px] shadow-xl">
                   <img
                     src="/image.png"
                     alt="FUJI International"
-                    className="w-full h-72 md:h-80 lg:h-[360px] object-cover hover:scale-105 transition duration-500"
+                    className="h-72 w-full object-cover transition duration-500 hover:scale-105 md:h-80 lg:h-[360px]"
                   />
                 </div>
 
-                {/* BOTTOM IMAGES */}
                 <div className="flex gap-5">
-
-                  {/* LEFT */}
-                  <div className="w-1/2 h-44 md:h-52 overflow-hidden rounded-[28px] shadow-lg relative">
+                  <div className="h-44 w-1/2 overflow-hidden rounded-[28px] shadow-lg md:h-52">
                     <img
                       src="/fujiimage1.jpg"
-                      alt="Office Scene"
-                      className="w-full h-full object-cover hover:scale-105 transition duration-500"
+                      alt="FUJI office"
+                      className="h-full w-full object-cover transition duration-500 hover:scale-105"
                     />
                   </div>
 
-                  {/* RIGHT */}
-                  <div className="w-1/2 h-44 md:h-52 overflow-hidden rounded-[28px] shadow-lg relative">
+                  <div className="h-44 w-1/2 overflow-hidden rounded-[28px] shadow-lg md:h-52">
                     <img
                       src="/fujiimage2.jpg"
-                      alt="Office Scene"
-                      className="w-full h-full object-cover hover:scale-105 transition duration-500"
+                      alt="FUJI office"
+                      className="h-full w-full object-cover transition duration-500 hover:scale-105"
                     />
                   </div>
-
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
       {/* MISSION & VISION */}
-      <section className="py-24 bg-gradient-to-b from-[#fff7f7] to-[#f8f9fc] overflow-hidden">
+      <section className="overflow-hidden bg-gradient-to-b from-[#fff7f7] to-[#f8f9fc] py-24">
         <div className="container mx-auto px-6">
-
-          {/* Heading */}
-          <div className="text-center mb-14">
-            <span className="uppercase tracking-widest text-red-600 text-sm font-semibold">
+          <div className="mb-14 text-center">
+            <span className="text-sm font-semibold uppercase tracking-widest text-red-600">
               Our Purpose
             </span>
 
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black mt-4">
-              Mission & Vision
+            <h2 className="mt-4 text-3xl font-bold text-black md:text-4xl lg:text-5xl">
+              Mission &amp; Vision
             </h2>
 
-            <div className="w-16 h-1 bg-red-600 rounded-full mx-auto mt-6" />
+            <div className="mx-auto mt-6 h-1 w-16 rounded-full bg-red-600" />
           </div>
 
-          {/* Cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-
-            {/* Mission */}
-            <div className="relative bg-white rounded-[28px] p-8 md:p-10 shadow-lg border border-red-100 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 overflow-hidden">
-
-              <div className="absolute top-0 right-0 w-40 h-40 bg-red-500/5 rounded-full blur-3xl"></div>
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-2">
+            <div className="relative overflow-hidden rounded-[28px] border border-red-100 bg-white p-8 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl md:p-10">
+              <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-red-500/5 blur-3xl" />
 
               <div className="relative z-10">
-                <div className="w-16 h-16 rounded-2xl bg-red-500/10 flex items-center justify-center mb-6">
+                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/10">
                   <span className="text-3xl text-red-600">◎</span>
                 </div>
 
-                <h3 className="text-2xl md:text-3xl font-bold text-black mb-4">
+                <h3 className="mb-4 text-2xl font-bold text-black md:text-3xl">
                   Our Mission
                 </h3>
 
-                <div className="w-14 h-1 bg-red-600 rounded-full mb-5" />
+                <div className="mb-5 h-1 w-14 rounded-full bg-red-600" />
 
-                <p className="text-gray-600 leading-8 text-base">
+                <p className="text-base leading-8 text-gray-600">
                   Our mission is to empower students and professionals by
                   providing accurate guidance, ethical services, and complete
                   support throughout their visa journey. We bridge the gap
@@ -205,23 +315,21 @@ export default function About() {
               </div>
             </div>
 
-            {/* Vision */}
-            <div className="relative bg-[#111827] rounded-[28px] p-8 md:p-10 shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 overflow-hidden">
-
-              <div className="absolute bottom-0 left-0 w-40 h-40 bg-red-500/10 rounded-full blur-3xl"></div>
+            <div className="relative overflow-hidden rounded-[28px] bg-[#111827] p-8 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl md:p-10">
+              <div className="absolute bottom-0 left-0 h-40 w-40 rounded-full bg-red-500/10 blur-3xl" />
 
               <div className="relative z-10">
-                <div className="w-16 h-16 rounded-2xl bg-red-500/15 flex items-center justify-center mb-6">
+                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/15">
                   <span className="text-3xl text-red-500">◈</span>
                 </div>
 
-                <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
+                <h3 className="mb-4 text-2xl font-bold text-white md:text-3xl">
                   Our Vision
                 </h3>
 
-                <div className="w-14 h-1 bg-red-600 rounded-full mb-5" />
+                <div className="mb-5 h-1 w-14 rounded-full bg-red-600" />
 
-                <p className="text-gray-300 leading-8 text-base">
+                <p className="text-base leading-8 text-gray-300">
                   Our vision is to become a leading and trusted consultancy in
                   international education and employment, creating a future
                   where individuals can confidently access global opportunities
@@ -229,126 +337,180 @@ export default function About() {
                 </p>
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* VALUES */}
-      <section className="py-20 bg-gradient-to-b from-white to-gray-50">
+      {/* CORE VALUES */}
+      <section className="bg-gradient-to-b from-white to-gray-50 py-20">
         <div className="container mx-auto px-6">
-
-          {/* Heading */}
-          <div className="text-center mb-14">
-            <span className="uppercase tracking-widest text-red-600 text-sm font-semibold">
+          <div className="mb-14 text-center">
+            <span className="text-sm font-semibold uppercase tracking-widest text-red-600">
               What We Stand For
             </span>
 
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black mt-4">
+            <h2 className="mt-4 text-3xl font-bold text-black md:text-4xl lg:text-5xl">
               Our Core Values
             </h2>
 
-            <div className="w-16 h-1 bg-red-600 rounded-full mx-auto mt-6" />
+            <div className="mx-auto mt-6 h-1 w-16 rounded-full bg-red-600" />
           </div>
 
-          {/* Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {values.map(({ icon, title, desc }, i) => (
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-2">
+            {values.map(({ icon, title, desc }, index) => (
               <div
                 key={title}
-                className="group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 text-center min-h-[240px] flex flex-col justify-start"
-                style={{
-                  animationDelay: `${(i + 1) * 0.1}s`,
-                }}
+                className="group flex min-h-[240px] flex-col justify-start rounded-2xl border border-gray-100 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+                style={{ animationDelay: `${(index + 1) * 0.1}s` }}
               >
-                {/* Icon */}
-                <div className="w-14 h-14 rounded-2xl bg-red-500/10 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
-                  <span className="text-2xl text-red-600">
-                    {icon}
-                  </span>
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-500/10 transition-transform duration-300 group-hover:scale-110">
+                  <span className="text-2xl text-red-600">{icon}</span>
                 </div>
 
-                {/* Title */}
-                <h4 className="text-lg md:text-xl font-bold text-black mb-3 leading-snug">
+                <h4 className="mb-3 text-lg font-bold leading-snug text-black md:text-xl">
                   {title}
                 </h4>
 
-                {/* Description */}
-                <p className="text-sm md:text-base text-gray-600 leading-7">
+                <p className="text-sm leading-7 text-gray-600 md:text-base">
                   {desc}
                 </p>
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
-      {/* TESTIMONIAL */}
+      {/* TESTIMONIALS */}
       <section>
         <TestimonialSection />
       </section>
 
-      {/* TEAM */}
-      <section className="py-24 bg-gray-100">
+      {/* TEAM SECTION */}
+      <section className="bg-[#F8F9FA] py-16 sm:py-20">
         <div className="container mx-auto px-6">
-
-          {/* Heading */}
-          <div className="text-center mb-14">
-            <span className="uppercase tracking-widest text-red-600 text-sm font-semibold">
-              Leadership
-            </span>
-
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black mt-4">
+          {/* TEAM HEADING */}
+          <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
+            <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-red-600">
               The People Behind FUJI
+            </p>
+
+            <h2 className="text-3xl font-bold tracking-tight text-black sm:text-4xl md:text-5xl">
+              Meet Our Team
             </h2>
 
-            <div className="w-16 h-1 bg-red-600 rounded-full mx-auto mt-6" />
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-gray-600 sm:text-base">
+              Meet the dedicated professionals who guide our students toward
+              their academic and career goals in Japan.
+            </p>
+
+            <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-red-600" />
           </div>
 
-          {/* Team Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl mx-auto">
-  {team.map(({ name, role, region, photo }, i) => (
-    <div
-      key={name}
-      className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100 group max-w-[320px] mx-auto"
-      style={{
-        animationDelay: `${(i + 1) * 0.1}s`,
-      }}
-    >
-      {/* Image */}
-      <div className="overflow-hidden">
-        {photo ? (
-          <img
-            src={photo}
-            alt={name}
-            className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-        ) : (
-          <div className="w-full h-64 bg-gray-200 flex items-center justify-center text-gray-500">
-            Add photo
+          {/* LEADERSHIP */}
+          <div className="mb-12 sm:mb-16">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="h-7 w-1 rounded-full bg-red-600" />
+
+              <h3 className="text-xl font-bold text-black sm:text-2xl">
+                Leadership
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+              {leadership.map((member) => (
+                <LeadershipCard key={member.name} {...member} />
+              ))}
+            </div>
           </div>
-        )}
-      </div>
 
-      {/* Content */}
-      <div className="p-5 text-center">
-        <h2 className="text-xl font-bold text-black mb-2">
-          {name}
-        </h2>
+          {/* MANAGEMENT & OPERATIONS */}
+          <div className="mb-12 sm:mb-16">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="h-7 w-1 rounded-full bg-red-600" />
 
-        <p className="text-red-600 font-medium mb-3">
-          {role}
-        </p>
+              <h3 className="text-xl font-bold text-black sm:text-2xl">
+                Management &amp; Operations
+              </h3>
+            </div>
 
-        <div className="text-sm text-gray-500">
-          ◉ {region}
-        </div>
-      </div>
-    </div>
-  ))}
-</div>
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+              {management.map((member) => (
+                <TeamCard key={member.name} {...member} />
+              ))}
+            </div>
+          </div>
 
+          {/* ACADEMIC TEAM */}
+          <div className="mb-12 sm:mb-16">
+            <div className="mb-3 flex items-center gap-3">
+              <span className="h-7 w-1 rounded-full bg-red-600" />
+
+              <h3 className="text-xl font-bold text-black sm:text-2xl">
+                Academic Team
+              </h3>
+            </div>
+
+            <p className="mb-7 max-w-3xl text-sm leading-7 text-gray-600 sm:text-base">
+              Our instructors and academic team are dedicated to building the
+              language skills, knowledge and confidence our students need for
+              their journey to Japan.
+            </p>
+
+            {/* ACADEMIC COORDINATOR */}
+            <div className="mb-8">
+              <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-gray-500">
+                Academic Coordinator
+              </p>
+
+              <FeaturedTeamCard
+                name="Tej Bahadur Tamata"
+                role="Academic Coordinator"
+              />
+            </div>
+
+            {/* JAPANESE LANGUAGE INSTRUCTORS */}
+            <div>
+              <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-gray-500">
+                Japanese Language Instructors
+              </p>
+
+              <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+                {instructors.map((member) => (
+                  <TeamCard key={member.name} {...member} />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* OFFICE SUPPORT */}
+          <div>
+            <div className="mb-6 flex items-center gap-3">
+              <span className="h-7 w-1 rounded-full bg-red-600" />
+
+              <h3 className="text-xl font-bold text-black sm:text-2xl">
+                Office Support
+              </h3>
+            </div>
+
+            <FeaturedTeamCard
+              name="Sita Chaudhary"
+              role="Office Support Staff"
+            />
+          </div>
+
+          {/* CLOSING MESSAGE */}
+          <div className="mt-12 rounded-2xl bg-[#111827] px-5 py-8 text-center sm:mt-16 sm:px-10">
+            <h3 className="text-xl font-bold text-white sm:text-2xl">
+              Together, We Build Your Future
+            </h3>
+
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
+              At FUJI International Consultancy, our team is committed to
+              supporting every step of your journey toward Japan.
+            </p>
+
+            <div className="mx-auto mt-5 h-1 w-12 rounded-full bg-red-600" />
+          </div>
         </div>
       </section>
     </>
